@@ -323,23 +323,123 @@ function mettreAJourDonnees(donnees) {
 
 // 14. Changement de station
 
-choixStation.onchange = function() {
+choixStation.onchange = async function() {
+
+    let station = choixStation.value;
+    let adresse = "http://127.0.0.1:8000";
 
     afficherStation();
 
-    // Éniel : récupérer si nécessaire les nouvelles données
-    // de la station sélectionnée avec choixStation.value.
-    // Puis appeler mettreAJourDonnees(donnees).
+    let donnees = {
+        informations: {},
+        trafic: null,
+        perturbation: null
+    };
+
+    // Prochains passages
+    try {
+
+        let reponse = await fetch(
+            adresse + "/api/passages?station=" + encodeURIComponent(station)
+        );
+
+        if (reponse.ok) {
+
+            let resultat = await reponse.json();
+            let gallieni = [];
+            let levallois = [];
+
+            for (let passage of resultat.passages) {
+
+                let heure = passage.heure_arrivee || passage.heure_depart;
+
+                if (!heure || !passage.destination) {
+                    continue;
+                }
+
+                let minutes = Math.floor((new Date(heure) - Date.now()) / 60000);
+
+                if (minutes < 0) {
+                    continue;
+                }
+
+                if (passage.destination.includes("Gallieni")) {
+                    gallieni.push(minutes);
+                } else if (passage.destination.includes("Levallois")) {
+                    levallois.push(minutes);
+                }
+
+            }
+
+            donnees.informations[station] = {
+                passagesGallieni: gallieni,
+                passagesLevallois: levallois
+            };
+
+        }
+
+    } catch (erreur) {
+
+        console.error("Erreur passages :", erreur);
+
+    }
+
+    // État du trafic
+    try {
+
+        let reponse = await fetch(adresse + "/api/trafic");
+
+        if (reponse.ok) {
+
+            let resultat = await reponse.json();
+            let messages = [];
+
+            donnees.trafic = "normal";
+
+            for (let incident of resultat.perturbations) {
+
+                if (incident.effet === "NO_SERVICE") {
+                    donnees.trafic = "interrompu";
+                } else if (["REDUCED_SERVICE", "SIGNIFICANT_DELAYS",
+                        "DETOUR", "MODIFIED_SERVICE"].includes(incident.effet)) {
+                    if (donnees.trafic !== "interrompu") {
+                        donnees.trafic = "perturbé";
+                    }
+                } else {
+                    continue;
+                }
+
+                // Enlève les balises HTML du message
+                let page = new DOMParser()
+                    .parseFromString(incident.description, "text/html");
+
+                messages.push(page.body.textContent);
+
+            }
+
+            donnees.perturbation = messages.join(" | ");
+
+        }
+
+    } catch (erreur) {
+
+        console.error("Erreur trafic :", erreur);
+
+    }
+
+    if (station === choixStation.value) {
+        mettreAJourDonnees(donnees);
+    }
 
 };
 
 
 // 15. Démarrage
 
-afficherStation();
+choixStation.onchange();
 
 afficherHeure();
 
 setInterval(afficherHeure, 1000);
 
-console.log("Le JavaScript fonctionne");
+console.log("Le JavaScript fonctionne")
