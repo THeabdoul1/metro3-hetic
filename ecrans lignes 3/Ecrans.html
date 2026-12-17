@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Système d'information voyageurs - Ligne 3</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fond sombre lors de l'agrandissement -->
+    <div id="fond"></div>
+
+
+    <div class="dashboard">
+
+        <!-- EN-TÊTE PRINCIPAL -->
+        <header class="entete-principal">
+
+            <div class="entete-gauche">
+                <span class="sur-titre">SYSTÈME D'INFORMATION VOYAGEURS</span>
+                <h1>Station République</h1>
+                <p>Ligne 3 · Informations en temps réel</p>
+            </div>
+
+            <div class="indicateur">
+                <span class="indicateur-point"></span>
+                Système actif
+            </div>
+
+        </header>
+
+
+        <!-- LES QUATRE ÉCRANS -->
+        <main class="grille-ecrans">
+
+
+            <!-- =================================
+                 QUAI A
+            ================================== -->
+
+            <section class="ecran quai" data-direction="Pont de Levallois">
+
+                <header class="bandeau">
+
+                    <div class="identite">
+                        <div class="logo-metro">M</div>
+                        <div class="pastille-ligne">3</div>
+
+                        <div class="titre-direction">
+                            <span class="categorie">QUAI A · DIRECTION</span>
+                            <h2>Pont de Levallois – Bécon</h2>
+                        </div>
+                    </div>
+
+                    <div class="heure">--:--</div>
+
+                </header>
+
+
+                <div class="contenu">
+
+                    <section class="bloc-gauche">
+
+                        <p class="etiquette">Prochain métro</p>
+
+                        <p class="minutes minutes-grand">
+                            <span class="minutes-1">--</span>
+                            <span class="unite">min</span>
+                        </p>
+
+                        <div class="separateur"></div>
+
+                        <p class="etiquette">Métro suivant</p>
+
+                        <p class="minutes minutes-moyen">
+                            <span class="minutes-2">--</span>
+                            <span class="unite">min</span>
+                        </p>
+
+                    </section>
+
+
+                    <section class="bloc-droite">
+
+                        <p class="etat-trafic">
+                            <span class="trafic-point point-vert"></span>
+                            <span class="trafic-texte">Trafic normal</span>
+                        </p>
+
+                        <p class="petit-texte trafic-detail">
+                            Aucune perturbation signalée
+                        </p>
+
+                        <div class="separateur"></div>
+
+                        <div class="info-voyageurs">
+    <h3 class="titre-info">Informations voyageurs</h3>
+
+    <p class="petit-texte message-voyageurs">
+        Aucune information particulière.
+    </p>
+</div>
+                    </section>
+
+                </div>
+
+
+                <footer class="mention">
+                    Projet étudiant HETIC · Non affilié à la RATP ni à Île-de-France Mobilités
+                </footer>
+
+            </section>
+
+
+
+            <!-- =================================
+                 QUAI B
+            ================================== -->
+
+            <section class="ecran quai" data-direction="Gallieni">
+
+                <header class="bandeau">
+
+                    <div class="identite">
+                        <div class="logo-metro">M</div>
+                        <div class="pastille-ligne">3</div>
+
+                        <div class="titre-direction">
+                            <span class="categorie">QUAI B · DIRECTION</span>
+                            <h2>Gallieni</h2>
+                        </div>
+                    </div>
+
+                    <div class="heure">--:--</div>
+
+                </header>
+
+
+                <div class="contenu">
+
+                    <section class="bloc-gauche">
+
+                        <p class="etiquette">Prochain métro</p>
+
+                        <p class="minutes minutes-grand">
+                            <span class="minutes-1">--</span>
+                            <span class="unite">min</span>
+                        </p>
+
+                        <div class="separateur"></div>
+
+                        <p class="etiquette">Métro suivant</p>
+
+                        <p class="minutes minutes-moyen">
+                            <span class="minutes-2">--</span>
+                            <span class="unite">min</span>
+                        </p>
+
+                    </section>
+
+
+                    <section class="bloc-droite">
+
+                        <p class="etat-trafic">
+                            <span class="trafic-point point-vert"></span>
+                            <span class="trafic-texte">Trafic normal</span>
+                        </p>
+
+                        <p class="petit-texte trafic-detail">
+                            Aucune perturbation signalée
+                        </p>
+
+                        <div class="separateur"></div>
+
+                        <div class="info-voyageurs">
+    <h3 class="titre-info">Informations voyageurs</h3>
+
+    <p class="petit-texte message-voyageurs">
+        Aucune information particulière.
+    </p>
+</div>
+
+                    </section>
+
+                </div>
+
+
+                <footer class="mention">
+                    Projet étudiant HETIC · Non affilié à la RATP ni à Île-de-France Mobilités
+                </footer>
+
+            </section>
+
+
+
+            <!-- =================================
+                 LIGNE 3
+            ================================== -->
+
+            <section class="ecran">
+
+                <header class="bandeau">
+
+                    <div class="identite">
+                        <div class="logo-metro">M</div>
+                        <div class="pastille-ligne">3</div>
+
+                        <div class="titre-direction">
+                            <span class="categorie">INFORMATIONS LIGNE</span>
+                            <h2>Plan et trafic</h2>
+                        </div>
+                    </div>
+
+                    <div class="heure">--:--</div>
+
+                </header>
+
+
+                <div class="contenu">
+
+                    <section class="bloc-gauche">
+
+                        <p class="etiquette">Plan de la ligne 3</p>
+
+                        <ul class="plan">
+
+                            <li>Arts et Métiers</li>
+                            <li>Temple</li>
+
+                            <li class="station-actuelle">
+                                République
+                                <span>Vous êtes ici</span>
+                            </li>
+
+                            <li>Parmentier</li>
+                            <li>Rue Saint-Maur</li>
+
+                        </ul>
+
+                    </section>
+
+
+                    <section class="bloc-droite">
+
+                        <h3 class="titre-info">État du trafic</h3>
+
+                        <p class="etat-trafic">
+                            <span class="trafic-point point-vert"></span>
+                            <span class="trafic-texte">Trafic normal</span>
+                        </p>
+
+                        <div class="separateur"></div>
+
+                        <h3 class="titre-info">Perturbations</h3>
+
+                        <p class="petit-texte perturbations">
+                            Aucune perturbation signalée.
+                        </p>
+
+                    </section>
+
+                </div>
+
+
+                <footer class="mention">
+                    Projet étudiant HETIC · Non affilié à la RATP ni à Île-de-France Mobilités
+                </footer>
+
+            </section>
+
+
+
+            <!-- =================================
+                 STATION
+            ================================== -->
+
+            <section class="ecran">
+
+                <header class="bandeau">
+
+                    <div class="identite">
+                        <div class="logo-metro">M</div>
+                        <div class="pastille-ligne">3</div>
+
+                        <div class="titre-direction">
+                            <span class="categorie">INFORMATIONS STATION</span>
+                            <h2 class="nom-station">République</h2>
+                        </div>
+                    </div>
+
+                    <div class="heure">--:--</div>
+
+                </header>
+
+
+                <div class="contenu">
+
+                    <section class="bloc-gauche">
+
+                        <h3 class="titre-info">Correspondances</h3>
+
+                        <div class="correspondances">
+
+                            <div class="pastille ligne-5">5</div>
+                            <div class="pastille ligne-8">8</div>
+                            <div class="pastille ligne-9">9</div>
+                            <div class="pastille ligne-11">11</div>
+
+                        </div>
+
+                        <p class="petit-texte">
+                            Lignes accessibles depuis la station.
+                        </p>
+
+                    </section>
+
+
+                    <section class="bloc-droite">
+
+                        <h3 class="titre-info">Sorties</h3>
+
+                        <p class="petit-texte">
+                            Liste des sorties de la station.
+                        </p>
+
+                        <div class="separateur"></div>
+
+                        <h3 class="titre-info">À proximité</h3>
+
+                        <p class="petit-texte">
+                            Bus, vélos et services autour de la station.
+                        </p>
+
+                    </section>
+
+                </div>
+
+
+                <footer class="mention">
+                    Projet étudiant HETIC · Non affilié à la RATP ni à Île-de-France Mobilités
+                </footer>
+
+            </section>
+
+
+        </main>
+
+
+        <p class="instruction">
+            Sélectionnez un écran pour l'afficher en plein format
+        </p>
+
+    </div>
+
+
+    <!-- Ton JavaScript existant -->
+    <script src="script.js"></script>
+
+</body>
+</html>
