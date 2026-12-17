@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Métro ligne 3 – Panneau d'affichage Parmentier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="ecrans">
+
+    <article class="panneau" data-etat="normal">
+      <header class="entete">
+        <div class="ligne">
+          <img class="ligne__logo" src="logo-metro.svg" alt="Métro">
+          <span class="ligne__numero">3</span>
+        </div>
+        <dl class="entete__infos">
+          <div class="entete__bloc">
+            <dt>Direction</dt>
+            <dd>Gallieni</dd>
+          </div>
+          <div class="entete__bloc">
+            <dt>Station actuelle</dt>
+            <dd>Parmentier</dd>
+          </div>
+        </dl>
+        <time class="horloge" datetime="11:40">11:40</time>
+      </header>
+
+      <section class="statut" aria-label="Informations voyageurs">
+        <p class="statut__texte">
+          <span class="icone icone--ok" role="img" aria-label="Trafic normal"></span>
+        </p>
+      </section>
+
+      <section class="passages" aria-label="Prochains passages">
+        <div class="passage">
+          <h2 class="passage__titre">Prochain métro</h2>
+          <p class="passage__temps">0 min</p>
+        </div>
+        <div class="passage">
+          <h2 class="passage__titre">Prochain métro</h2>
+          <p class="passage__temps">4 min</p>
+        </div>
+      </section>
+
+      <div class="barre" aria-hidden="true"></div>
+    </article>
+
+    <article class="panneau" data-etat="normal">
+      <header class="entete">
+        <div class="ligne">
+          <img class="ligne__logo" src="logo-metro.svg" alt="Métro">
+          <span class="ligne__numero">3</span>
+        </div>
+        <dl class="entete__infos">
+          <div class="entete__bloc">
+            <dt>Direction</dt>
+            <dd>Gallieni</dd>
+          </div>
+          <div class="entete__bloc">
+            <dt>Station actuelle</dt>
+            <dd>Parmentier</dd>
+          </div>
+        </dl>
+        <time class="horloge" datetime="08:42">08:42</time>
+      </header>
+
+      <section class="statut" aria-label="Informations voyageurs">
+        <p class="statut__texte">
+          <span class="icone icone--ok" role="img" aria-label="Trafic normal"></span>
+          Trafic Normal
+        </p>
+      </section>
+
+      <section class="passages" aria-label="Prochains passages">
+        <div class="passage">
+          <h2 class="passage__titre">Prochain métro</h2>
+          <p class="passage__temps">1 min</p>
+        </div>
+        <div class="passage">
+          <h2 class="passage__titre">Prochain métro</h2>
+          <p class="passage__temps">5 min</p>
+        </div>
+      </section>
+
+      <div class="barre" aria-hidden="true"></div>
+    </article>
+
+    <article class="panneau" data-etat="perturbe">
+      <header class="entete">
+        <div class="ligne">
+          <img class="ligne__logo" src="logo-metro.svg" alt="Métro">
+          <span class="ligne__numero">3</span>
+        </div>
+        <dl class="entete__infos">
+          <div class="entete__bloc">
+            <dt>Direction</dt>
+            <dd>Gallieni</dd>
+          </div>
+          <div class="entete__bloc">
+            <dt>Station actuelle</dt>
+            <dd>Parmentier</dd>
+          </div>
+        </dl>
+        <time class="horloge" datetime="08:42">08:42</time>
+      </header>
+
+      <section class="statut" aria-label="Informations voyageurs">
+        <p class="statut__texte">
+          <span class="icone icone--alerte" role="img" aria-label="Trafic perturbé"></span>
+        </p>
+      </section>
+
+      <section class="passages" aria-label="Prochains passages">
+        <div class="passage">
+          <h2 class="passage__titre">Prochain métro</h2>
+          <p class="passage__temps">6 min</p>
+        </div>
+        <div class="passage">
+          <h2 class="passage__titre">Prochain métro</h2>
+          <p class="passage__temps">12 min</p>
+        </div>
+      </section>
+
+      <div class="barre" aria-hidden="true"></div>
+    </article>
+
+    <article class="panneau" data-etat="interrompu">
+      <header class="entete">
+        <div class="ligne">
+          <img class="ligne__logo" src="logo-metro.svg" alt="Métro">
+          <span class="ligne__numero">3</span>
+        </div>
+        <dl class="entete__infos">
+          <div class="entete__bloc">
+            <dt>Direction</dt>
+            <dd>Gallieni</dd>
+          </div>
+          <div class="entete__bloc">
+            <dt>Station actuelle</dt>
+            <dd>Parmentier</dd>
+          </div>
+        </dl>
+        <time class="horloge" datetime="08:42">08:42</time>
+      </header>
+
+      <section class="statut" aria-label="Informations voyageurs">
+        <ul class="statut__liste">
+          <li class="statut__texte">
+            <span class="icone icone--erreur" role="img" aria-label="Alerte"></span>
+          </li>
+          <li class="statut__texte">
+            <span class="icone icone--erreur" role="img" aria-label="Alerte"></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="passages" aria-label="Prochains passages">
+        <div class="passage">
+          <h2 class="passage__titre">Prochain métro</h2>
+          <p class="passage__temps passage__temps--indisponible" aria-label="Indisponible">—</p>
+        </div>
+        <div class="passage">
+          <h2 class="passage__titre">Métro suivant</h2>
+          <p class="passage__temps passage__temps--indisponible" aria-label="Indisponible">—</p>
+        </div>
+      </section>
+
+      <div class="barre" aria-hidden="true"></div>
+    </article>
+
+  </main>
+</body>
+</html>

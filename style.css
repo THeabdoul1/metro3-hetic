@@ -1,0 +1,254 @@
+/* ============ Variables ============ */
+:root {
+  --fond-page: #2b2b2b;
+  --fond-panneau: #111a23;
+  --texte: #ffffff;
+  --texte-entete: #000000;
+  --ligne-3: #9f9825;
+  --bleu-barre: #3bb6ff;
+  --filet: rgba(255, 255, 255, 0.18);
+
+  --couleur-ok: #3ddc6e;
+  --couleur-alerte: #f5b82e;
+  --couleur-erreur: #ff4d4d;
+
+  --police: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+}
+
+/* ============ Base ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond-page);
+  font-family: var(--police);
+}
+
+h2,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============ Page : les écrans empilés ============ */
+.ecrans {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 1rem;
+}
+
+/* ============ Panneau ============ */
+.panneau {
+  /* Toutes les tailles internes se calculent en cqw :
+     le panneau reste proportionné quelle que soit sa largeur */
+  container-type: inline-size;
+  width: min(100%, 760px);
+  aspect-ratio: 3 / 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  background: var(--fond-panneau);
+  color: var(--texte);
+  overflow: hidden;
+
+  /* Couleur du statut, changée selon l'état */
+  --couleur-statut: var(--couleur-ok);
+}
+
+.panneau[data-etat="perturbe"] {
+  --couleur-statut: var(--couleur-alerte);
+}
+
+.panneau[data-etat="interrompu"] {
+  --couleur-statut: var(--couleur-erreur);
+}
+
+/* ============ En-tête ============ */
+.entete {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+  padding: 1.6cqw 2.5cqw;
+  background: #fff;
+  color: var(--texte-entete);
+}
+
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+}
+
+.ligne__logo {
+  width: 5cqw;
+  height: 5cqw;
+}
+
+.ligne__numero {
+  display: grid;
+  place-items: center;
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 50%;
+  background: var(--ligne-3);
+  color: #fff;
+  font-size: 3.4cqw;
+  font-weight: 700;
+}
+
+.entete__infos {
+  display: flex;
+  gap: 2cqw;
+}
+
+.entete__bloc {
+  background: var(--ligne-3);
+  color: #fff;
+  padding: 0.4cqw 1.2cqw;
+  min-width: 14cqw;
+}
+
+.entete__bloc dt {
+  font-size: 1.5cqw;
+  text-decoration: underline;
+  color: #fff;
+}
+
+.entete__bloc dd {
+  font-size: 2.3cqw;
+  font-weight: 600;
+}
+
+.horloge {
+  margin-left: auto;
+  font-size: 5.4cqw;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ Zone gauche : statut ============ */
+.statut {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2cqw 3cqw;
+}
+
+.statut__texte {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  font-size: 3.6cqw;
+  font-weight: 700;
+}
+
+.statut__liste {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+}
+
+.statut__liste .statut__texte {
+  font-size: 2.8cqw;
+  font-weight: 600;
+  align-items: flex-start;
+}
+
+/* ============ Icônes de statut (100 % CSS) ============ */
+.icone {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border: 0.25cqw solid var(--couleur-statut);
+  border-radius: 50%;
+  color: var(--couleur-statut);
+  font-size: 1.6cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.icone--ok::before {
+  content: "✓";
+}
+
+.icone--alerte {
+  border: 0;
+  border-radius: 0;
+  background: var(--couleur-statut);
+  clip-path: polygon(50% 5%, 100% 95%, 0 95%);
+  color: var(--fond-panneau);
+  align-items: end;
+}
+
+.icone--alerte::before {
+  content: "!";
+  margin-top: 0.5cqw;
+}
+
+.icone--erreur::before {
+  content: "×";
+  font-size: 2cqw;
+}
+
+/* ============ Zone droite : passages ============ */
+.passages {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 1cqw 3cqw;
+  border-left: 1px solid var(--filet);
+  text-align: center;
+}
+
+.passage + .passage {
+  margin-top: 1cqw;
+  padding-top: 1.4cqw;
+  border-top: 1px solid var(--bleu-barre);
+}
+
+.passage__titre {
+  font-size: 3cqw;
+  font-weight: 400;
+}
+
+.passage__temps {
+  font-size: 6.4cqw;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* Le deuxième passage est plus petit que le premier */
+.passage + .passage .passage__titre {
+  font-size: 2.6cqw;
+}
+
+.passage + .passage .passage__temps {
+  font-size: 4.4cqw;
+}
+
+.passage__temps--indisponible {
+  font-weight: 700;
+}
+
+/* ============ Barre bleue du bas ============ */
+.barre {
+  grid-column: 1 / -1;
+  height: 1.6cqw;
+  background: var(--bleu-barre);
+}
