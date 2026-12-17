@@ -34,25 +34,26 @@ const stations = [
 
 // 2. Les données
 
-// il faut que tu affiche la station ici éniel, pour le api
-// et tu doit compléter les variables ici pour ton api.
+// Éniel : compléter ces variables avec les données
+// récupérées dans le backend Python.
 
 let informations = {};
 
-// Format attendu pour les informations :
-// "Opéra": {
-//     correspondances: [7, 8],
-//     sorties: ["Place de l'Opéra", "Rue de la Paix"]
-// }
-
 let trafic = null;
-
-// Valeurs attendues :
-// "normal", "perturbé", "interrompu"
 
 let perturbation = null;
 
-// Mes un message de pertulbation ici pour ta boucle ici éniel.
+
+// Format attendu pour une station :
+//
+// "Opéra": {
+//     correspondances: [7, 8],
+//     sorties: ["Place de l'Opéra", "Rue de la Paix"],
+//     passagesGallieni: [1, 5],
+//     passagesLevallois: [3, 7]
+// }
+//
+// Les temps de passage doivent être en minutes.
 
 
 // 3. Sélection de la station
@@ -69,11 +70,10 @@ for (let i = 0; i < stations.length; i++) {
 
 }
 
-choixStation.value = "Opéra";
+choixStation.value = "Parmentier";
 
 
-// 4. il faut que tu affiche le reste des donné qui doive entre affiche  éniel, pour le api
-
+// 4. Gestion des informations manquantes
 
 function afficherListe(liste) {
 
@@ -94,109 +94,91 @@ function afficherListe(liste) {
 }
 
 
-// 5. // il faut que tu affiche la station ici aussi éniel, pour le api
+// 5. Gestion des prochains passages
+
+function afficherPassage(passages, position) {
+
+    if (passages === null || passages === undefined) {
+
+        return "—";
+
+    }
+
+    let minutes = passages[position];
+
+    if (typeof minutes !== "number" || minutes < 0
+        || !Number.isFinite(minutes)) {
+
+        return "—";
+
+    } else {
+
+        return minutes + " min";
+
+    }
+
+}
 
 
-function afficherStation() {
+// 6. Affichage de l'état du trafic
 
-    let station = choixStation.value;
+function afficherTrafic() {
 
-    document.getElementById("stationActuelle")
-        .textContent = station;
+    let texteTrafic = "Information indisponible";
 
+    let etat = "inconnu";
 
-    // 6. État du trafic
+    let icone = "icone icone--inconnu";
 
-    let texteTrafic = document.getElementById("trafic");
 
     if (trafic === "normal") {
 
-        texteTrafic.textContent = "Trafic normal";
-        texteTrafic.className = "normal";
+        texteTrafic = "Trafic normal";
+
+        etat = "normal";
+
+        icone = "icone icone--ok";
 
     } else if (trafic === "perturbé") {
 
-        texteTrafic.textContent = "Trafic perturbé";
-        texteTrafic.className = "perturbe";
+        texteTrafic = "Trafic perturbé";
+
+        etat = "perturbe";
+
+        icone = "icone icone--alerte";
 
     } else if (trafic === "interrompu") {
 
-        texteTrafic.textContent = "Trafic interrompu";
-        texteTrafic.className = "interrompu";
+        texteTrafic = "Trafic interrompu";
 
-    } else {
+        etat = "interrompu";
 
-        texteTrafic.textContent = "Information indisponible";
-        texteTrafic.className = "indisponible";
+        icone = "icone icone--erreur";
 
     }
 
 
-    // 7. Message de perturbation
+    let panneaux = document.querySelectorAll(".panneau");
 
-    let message = document.getElementById("perturbation");
+    for (let i = 0; i < panneaux.length; i++) {
 
-    if (perturbation === null || perturbation === undefined) {
+        panneaux[i].setAttribute("data-etat", etat);
 
-        message.textContent = "";
+        panneaux[i].querySelector(".texteTrafic")
+            .textContent = texteTrafic;
 
-    } else {
+        panneaux[i].querySelector(".icone")
+            .className = icone;
 
-        message.textContent = perturbation;
+        if (perturbation === null || perturbation === undefined) {
 
-    }
-
-
-    // 8. Plan de la ligne - Écran 3
-
-    let plan = document.getElementById("plan");
-
-    if (plan !== null) {
-
-        plan.textContent = "";
-
-        for (let i = 0; i < stations.length; i++) {
-
-            let element = document.createElement("li");
-
-            element.textContent = stations[i];
-
-            if (stations[i] === station) {
-
-                element.className = "station-active";
-
-            }
-
-            plan.appendChild(element);
-
-        }
-
-    }
-
-
-    // 9. Correspondances et sorties - Écran 4
-
-    let correspondances = document.getElementById("correspondances");
-
-    let sorties = document.getElementById("sorties");
-
-    if (correspondances !== null && sorties !== null) {
-
-        let info = informations[station];
-
-        if (info === undefined) {
-
-            correspondances.textContent = "Information indisponible";
-
-            sorties.textContent = "Information indisponible";
+            panneaux[i].querySelector(".messageTrafic")
+                .textContent = "";
 
         } else {
 
-            correspondances.textContent =
-                afficherListe(info.correspondances);
-
-            sorties.textContent =
-                afficherListe(info.sorties);
+            panneaux[i].querySelector(".messageTrafic")
+                .textContent = perturbation;
 
         }
 
@@ -205,14 +187,159 @@ function afficherStation() {
 }
 
 
-// 10. Changement de station
+// 7. Affichage de la station
 
-choixStation.onchange = afficherStation;
+function afficherStation() {
+
+    let station = choixStation.value;
+
+    let noms = document.querySelectorAll(".stationActuelle");
 
 
-// 11. Affichage au démarrage
+    // Changer le nom de la station sur les quatre écrans
+
+    for (let i = 0; i < noms.length; i++) {
+
+        noms[i].textContent = station;
+
+    }
+
+
+    // 8. Plan de la ligne
+
+    let plan = document.getElementById("plan");
+
+    plan.textContent = "";
+
+    for (let i = 0; i < stations.length; i++) {
+
+        let element = document.createElement("li");
+
+        element.textContent = stations[i];
+
+        if (stations[i] === station) {
+
+            element.className = "station-active";
+
+        }
+
+        plan.appendChild(element);
+
+    }
+
+
+    // 9. Informations de la station
+
+    let info = informations[station];
+
+    if (info === undefined || info === null) {
+
+        info = {};
+
+    }
+
+
+    // Correspondances
+
+    document.getElementById("correspondances")
+        .textContent = afficherListe(info.correspondances);
+
+
+    // Sorties
+
+    document.getElementById("sorties")
+        .textContent = afficherListe(info.sorties);
+
+
+    // 10. Direction Gallieni
+
+    document.getElementById("gallieni1")
+        .textContent = afficherPassage(info.passagesGallieni, 0);
+
+    document.getElementById("gallieni2")
+        .textContent = afficherPassage(info.passagesGallieni, 1);
+
+
+    // 11. Direction Pont de Levallois
+
+    document.getElementById("levallois1")
+        .textContent = afficherPassage(info.passagesLevallois, 0);
+
+    document.getElementById("levallois2")
+        .textContent = afficherPassage(info.passagesLevallois, 1);
+
+
+    afficherTrafic();
+
+}
+
+
+// 12. Horloge
+
+function afficherHeure() {
+
+    let heure = new Date().toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Europe/Paris"
+    });
+
+    let horloges = document.querySelectorAll(".horloge");
+
+    for (let i = 0; i < horloges.length; i++) {
+
+        horloges[i].textContent = heure;
+
+        horloges[i].setAttribute("datetime", heure);
+
+    }
+
+}
+
+
+// 13. Fonction de réception des données
+
+// Éniel : appeler cette fonction lorsque les données
+// du backend sont récupérées par le frontend.
+
+function mettreAJourDonnees(donnees) {
+
+    if (donnees === null || donnees === undefined) {
+
+        return;
+
+    }
+
+    informations = donnees.informations || {};
+
+    trafic = donnees.trafic;
+
+    perturbation = donnees.perturbation;
+
+    afficherStation();
+
+}
+
+
+// 14. Changement de station
+
+choixStation.onchange = function() {
+
+    afficherStation();
+
+    // Éniel : récupérer si nécessaire les nouvelles données
+    // de la station sélectionnée avec choixStation.value.
+    // Puis appeler mettreAJourDonnees(donnees).
+
+};
+
+
+// 15. Démarrage
 
 afficherStation();
 
+afficherHeure();
 
-// il faut que tu affiche la station ici éniel, pour le api
+setInterval(afficherHeure, 1000);
+
+console.log("Le JavaScript fonctionne");

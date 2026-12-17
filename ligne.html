@@ -11,15 +11,18 @@
 
 <body>
 
+    <!-- Sélection de la station -->
 
     <label for="choixStation">Choisir une station</label>
     <select id="choixStation"></select>
 
 
+    <!-- Les quatre écrans -->
 
     <main class="ecrans">
 
 
+        <!-- ÉCRAN 1 : DIRECTION GALLIENI -->
 
         <article class="panneau" id="ecran1" data-etat="inconnu">
 
@@ -85,6 +88,7 @@
 
 
 
+        <!-- ÉCRAN 2 : DIRECTION PONT DE LEVALLOIS -->
 
         <article class="panneau" id="ecran2" data-etat="inconnu">
 
@@ -150,6 +154,7 @@
 
 
 
+        <!-- ÉCRAN 3 : PLAN DE LA LIGNE -->
 
         <article class="panneau" id="ecran3" data-etat="inconnu">
 
@@ -211,6 +216,7 @@
 
 
 
+        <!-- ÉCRAN 4 : INFORMATIONS STATION -->
 
         <article class="panneau" id="ecran4" data-etat="inconnu">
 
@@ -257,6 +263,7 @@
 
                     <h2 class="passage__titre">Correspondances</h2>
 
+                    <!-- Données affichées par JavaScript -->
 
                     <p id="correspondances">
                         Information indisponible
@@ -268,6 +275,7 @@
 
                     <h2 class="passage__titre">Sorties</h2>
 
+                    <!-- Données affichées par JavaScript -->
 
                     <p id="sorties">
                         Information indisponible
@@ -284,6 +292,7 @@
     </main>
 
 
+    <!-- Connexion au fichier JavaScript -->
 
     <script src="script.js"></script>
 
