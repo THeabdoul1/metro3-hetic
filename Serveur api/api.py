@@ -6,12 +6,15 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
 
 # ==========================================
 # 1. CONFIGURATION ET CLÉ API
 # ==========================================
 
-load_dotenv()
+load_dotenv(Path(__file__).parent / ".env")
 
 cle = os.getenv("PRIM_API_KEY")
 
@@ -41,7 +44,7 @@ HEADERS = {
 # 2. CHARGEMENT DES STATIONS DE LA LIGNE 3
 # ==========================================
 
-with open("arrets-lignes.json", "r", encoding="utf-8") as fichier:
+with open(Path(__file__).parent / "arrets-lignes.json", "r", encoding="utf-8") as fichier:
     donnees_arrets = json.load(fichier)
 
 
@@ -85,10 +88,7 @@ def valeur(source, champ):
 
 @app.get("/")
 def accueil():
-
-    return {
-        "message": "API Métro Ligne 3 opérationnelle"
-    }
+    return RedirectResponse("/site/ecrans.html")
 
 
 # ==========================================
@@ -343,3 +343,11 @@ def obtenir_trafic():
             detail=f"Erreur API trafic : {erreur}"
         )
 
+
+app.mount(
+    "/site",
+    StaticFiles(
+        directory=Path(__file__).parent / "frontend"
+    ),
+    name="site"
+)

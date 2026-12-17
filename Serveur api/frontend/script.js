@@ -11,7 +11,7 @@
 
 // L'adresse de ton serveur. En local, uvicorn tourne sur le port 8000.
 // Quand tu mettras en ligne, tu changeras uniquement cette ligne.
-const URL_SERVEUR = "http://localhost:8000";
+const URL_SERVEUR = "";
 
 // La station vient de l'adresse de la page : index.html?station=Temple
 // URLSearchParams sait lire ce qui est écrit après le "?".
