@@ -590,3 +590,25 @@ p, h1, h2, h3, ul {
         border-top: 1px solid var(--trait);
     }
 }
+/* Choix de la station */
+.choix-station {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.choix-station label {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.choix-station select {
+    background: var(--carte);
+    color: var(--texte);
+    border: 1px solid var(--trait);
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
