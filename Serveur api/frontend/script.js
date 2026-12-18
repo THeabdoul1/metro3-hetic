@@ -3,7 +3,7 @@
 // ============================================
 
 // Adresse de ton serveur FastAPI
-const URL_SERVEUR = "http://localhost:8000";
+const URL_SERVEUR = "";
 
 // Station affichée par défaut
 const parametres = new URLSearchParams(window.location.search);
